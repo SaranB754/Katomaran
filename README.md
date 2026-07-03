@@ -1,95 +1,128 @@
-# Tichi — Login Automation Suite (Cypress)
+# QA Testing - Tichi Login & Signup Module
 
-Automation coverage for the Login functionality of the Tichi web application,
-built as part of the Katomaran Technologies QA assignment (Task 3 — Automation).
+Manual and automated testing suite for the Tichi web application's Login, Signup, and Forgot Password flows.
 
-## Tech Stack
-- **Framework:** Cypress 13.x
-- **Language:** JavaScript
-- **Reporter:** Mochawesome (HTML + JSON execution report)
+## 📋 What's Included
 
-## Project Structure
-```
-cypress-tichi/
-├── cypress/
-│   ├── e2e/
-│   │   └── login.cy.js        # 15 automated test cases
-│   ├── fixtures/
-│   │   └── users.json         # Test data (valid/invalid credentials, payloads)
-│   └── support/
-├── cypress.config.js          # Base URL + reporter config
-├── package.json
-└── README.md
-```
+### 1. **Test Case Matrix** (`006QA_Login_Signup_Report_Updated.xlsx`)
+- **64 test cases** covering Login, Signup, and Forgot Password
+- Test types: Functional, Negative, Validation, UI/UX, Performance, Compliance
+- Covers all scenarios from the QA test case images
+- Status tracking: Pass, Fail, Not Executed
+- Sanity column for critical smoke tests
 
-## Setup
-```bash
-npm install
-```
+### 2. **Defect Reports** (Same Excel)
+- **13 defects** identified during exploratory testing
+- Severity levels: High (10), Medium (3)
+- Defect status: Open (5), Not Open (2), Failed (6)
+- Root cause analysis and suggested fixes
+- Linked to test cases
 
-## Running the tests
+### 3. **QA Analysis Summary** (Same Excel)
+- Overall test coverage metrics
+- Pass/Fail statistics
+- Release readiness assessment
+- Key findings and recommendations
 
-Headless (CI mode):
-```bash
-npm run cy:run
-```
+## 🧪 Test Coverage
 
-Headed (watch the browser execute):
-```bash
-npm run cy:run:headed
-```
+### Login Module (9 core tests)
+- Valid credentials login
+- Invalid password validation
+- Email format validation
+- Blank field validation
+- Password masking & toggle
+- Forgot Password flow
+- Remember Me functionality
+- Google Sign-In
+- Session handling
 
-Interactive Cypress Test Runner:
-```bash
-npm run cy:open
-```
+### Signup Module (14+ tests)
+- Valid registration
+- Field validations (First Name, Email, Mobile, Password)
+- Invalid email format
+- Password mismatch detection
+- Weak password validation
+- Terms & Conditions acceptance
+- Email verification flow
+- Duplicate email prevention
+- Password toggle visibility
 
-## Generating the HTML Execution Report
-```bash
-npm run cy:run
-npm run report:merge
-npm run report:generate
-```
-The final report is generated at `cypress/reports/merged-report.html` — this is
-the file to attach as the "Execution Report" deliverable.
+### Forgot Password Module (10+ tests)
+- Registered email handling
+- Unregistered email error
+- Invalid email format
+- Reset link verification
+- Password reset process
+- Link expiration handling
 
-## Test Coverage Summary
+## 📊 Test Results
 
-| ID | Scenario | Type |
-|----|----------|------|
-| TC-LGN-001 | Login page UI elements render correctly | Smoke |
-| TC-LGN-002 | Valid login with registered credentials | Smoke / Positive |
-| TC-LGN-003 | Invalid email format is rejected (maps to DEF_089) | Negative |
-| TC-LGN-004 | Incorrect password is rejected | Negative |
-| TC-LGN-005 | Blank email field validation | Negative |
-| TC-LGN-006 | Blank password field validation | Negative |
-| TC-LGN-007 | Both fields blank — submission blocked | Negative |
-| TC-LGN-008 | Password is masked by default | Functional |
-| TC-LGN-009 | Show/Hide password toggle works | Functional |
-| TC-LGN-010 | Forgot Password navigation | Functional |
-| TC-LGN-011 | Forgot Password sends reset link | Functional |
-| TC-LGN-012 | Back button returns to login screen | Functional |
-| TC-LGN-013 | SQL injection payload is safely rejected | Security |
-| TC-LGN-014 | XSS payload does not execute | Security |
-| TC-LGN-015 | "Continue with Google" option (conditional) | UI |
+| Category | Count |
+|----------|-------|
+| Total Test Cases | 64 |
+| Test Executed | 45 |
+| Pass | 24 |
+| Fail | 13 |
+| Not Executed | 19 |
+| **Total Defects** | **13** |
+| Critical (High) | 10 |
+| Medium | 3 |
 
-## Important Note on Selectors
-The application's live DOM (actual `id` / `data-testid` / `name` attributes)
-was not available at the time this suite was written — selectors are based on
-visible placeholder text and labels captured from screenshots of the Login,
-Forgot Password, and alternate sign-in screens.
+## 🛠️ Technology Stack
 
-**Before running this suite against the real site**, open DevTools on the
-actual Login/Signup pages and replace the `cy.get('input[placeholder*="..." i]')`
-selectors with stable attribute selectors (ideally `data-testid`, `id`, or
-`name`) for reliable long-term automation. Placeholder-based selectors are
-acceptable for a first pass but are considered fragile in production suites.
+- **Manual Testing:** Exploratory & Test Case based
+- **Test Environment:** Website: tichi-app-webapp-stage.web.app
+- **Browser:** Chrome Desktop
+- **Defect Tracking:** Excel-based logging with root cause analysis
 
-## Known Defect Reflected in This Suite
-- **TC-LGN-003** is written to assert the *expected* (correct) behavior for
-  invalid email format handling. Given the current defect (DEF_089 / DF-LGN-001
-  — invalid email format is accepted instead of blocked), this test is
-  **expected to FAIL** until the defect is fixed. This is intentional: a
-  failing automated test here is the automated proof of the manually
-  reported defect, and the test will automatically start passing once the
-  fix is deployed and this suite is re-run.
+## ✅ Sanity Test Cases (Critical Path)
+
+These tests should run first for quick validation:
+- `TC-LGN-001` - Valid login
+- `TC-LGN-002` - Invalid password
+- `TC-SGN-001` - Valid signup
+- `TC-SGN-002` - Field validation
+- `TC-SGN-003` - Duplicate handling
+
+## 📝 How to Use
+
+1. **Open the Excel file:** `006QA_Login_Signup_Report_Updated.xlsx`
+2. **Check Test Case Matrix sheet** for detailed test scenarios
+3. **Review Defect Reports sheet** for identified issues
+4. **Use Sanity column** to prioritize regression testing
+5. **Refer to QA Analysis Summary** for metrics
+
+## 🔍 Defect Priority
+
+### High Priority (10 defects)
+- Email validation bypass
+- Duplicate account false positives
+- Session management issues
+- Terms & Conditions enforcement
+- Enter key submission confirmation
+
+### Medium Priority (3 defects)
+- Email verification delay on mobile
+- UI/UX tab handling
+- Performance concerns
+
+## 📈 Release Readiness
+
+**Status:** ⚠️ Not Ready for Release
+- 5 critical defects still open
+- Compliance issues require immediate fix
+- Session handling needs review
+
+## 👤 Test Execution Details
+
+- **Reported By:** Saran B
+- **Execution Date:** 2026-07-02
+- **Test Environment:** Pre-release / Stage
+- **Browser/OS:** Chrome Desktop / Windows
+
+---
+
+**Last Updated:** July 3, 2026  
+**Format:** XLSX (Excel 2019+)  
+**Sheets:** 3 (Test Case Matrix, Defect Reports, QA Analysis Summary)
