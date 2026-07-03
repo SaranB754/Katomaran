@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-07-03T09:45:59.406Z",
+    "end": "2026-07-03T09:46:39.449Z",
+    "duration": 40043,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "23cf5a6d-55f3-45cd-9f97-9bef936eb269",
+      "title": "",
+      "fullFile": "cypress\\e2e\\probe-validation.cy.js",
+      "file": "cypress\\e2e\\probe-validation.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "5002d4df-6d7a-4b41-834b-b9913dd1c08a",
+          "title": "probe validation",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "messages",
+              "fullTitle": "probe validation messages",
+              "timedOut": null,
+              "duration": 39892,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "capture('empty-email', () => {\n  cy.visit('/login');\n  cy.contains('button', 'Continue').click({\n    force: true\n  });\n});\ncapture('invalid-email', () => {\n  cy.visit('/login');\n  cy.get('#email').type('invalidemail@com');\n  cy.contains('button', 'Continue').click({\n    force: true\n  });\n});\ncapture('empty-password', () => {\n  cy.visit('/login');\n  cy.get('#email').type('saranbhaskar1212@gmail.com');\n  cy.contains('button', 'Continue').click({\n    force: true\n  });\n  cy.get('#password').should('be.visible');\n  cy.contains('button', 'Login').click({\n    force: true\n  });\n});\ncapture('wrong-password', () => {\n  cy.visit('/login');\n  cy.get('#email').type('saranbhaskar1212@gmail.com');\n  cy.contains('button', 'Continue').click({\n    force: true\n  });\n  cy.get('#password').type('WrongPass@123');\n  cy.contains('button', 'Login').click({\n    force: true\n  });\n});\ncapture('forgot-password', () => {\n  cy.visit('/login');\n  cy.get('#email').type('saranbhaskar1212@gmail.com');\n  cy.contains('button', 'Continue').click({\n    force: true\n  });\n  cy.contains('Forgot Password?').click({\n    force: true\n  });\n});",
+              "err": {},
+              "uuid": "18138178-32ba-4f7b-a151-6baec9818f29",
+              "parentUUID": "5002d4df-6d7a-4b41-834b-b9913dd1c08a",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "18138178-32ba-4f7b-a151-6baec9818f29"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 39892,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

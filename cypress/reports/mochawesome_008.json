@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-07-03T09:42:31.936Z",
+    "end": "2026-07-03T09:43:40.771Z",
+    "duration": 68835,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "2b748b13-38da-4feb-b890-1082f8f9f21a",
+      "title": "",
+      "fullFile": "cypress\\e2e\\probe-scenarios.cy.js",
+      "file": "cypress\\e2e\\probe-scenarios.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "4a744811-e8c7-42ab-ad8e-d61b767cef48",
+          "title": "probe scenarios",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "validation and forgot password",
+              "fullTitle": "probe scenarios validation and forgot password",
+              "timedOut": null,
+              "duration": 68455,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const out = {};\ncy.visit('/login');\ncy.get('#email').clear();\ncy.contains('button', 'Continue').click();\ncy.wait(1500);\ncy.document().then(doc => {\n  out.emptyEmail = doc.body.innerText;\n});\ncy.reload();\ncy.get('#email').clear().type('invalidemail@com');\ncy.contains('button', 'Continue').click();\ncy.wait(1500);\ncy.document().then(doc => {\n  out.invalidEmail = doc.body.innerText;\n});\ngoToPasswordStep();\ncy.get('#password').clear();\ncy.contains('button', 'Login').click();\ncy.wait(1500);\ncy.document().then(doc => {\n  out.emptyPassword = doc.body.innerText;\n});\ngoToPasswordStep();\ncy.get('#password').clear().type('WrongPass@123');\ncy.contains('button', 'Login').click();\ncy.wait(3000);\ncy.document().then(doc => {\n  out.wrongPassword = doc.body.innerText;\n});\ngoToPasswordStep();\ncy.contains('Forgot Password?').click();\ncy.wait(2000);\ncy.document().then(doc => {\n  out.forgotPassword = {\n    url: doc.location.href,\n    bodyText: doc.body.innerText,\n    inputs: [...doc.querySelectorAll('input')].map(el => ({\n      type: el.type,\n      placeholder: el.placeholder,\n      id: el.id\n    })),\n    buttons: [...doc.querySelectorAll('button')].map(b => b.innerText.trim())\n  };\n});\ncy.then(() => cy.writeFile('cypress/fixtures/probe-scenarios.json', out));",
+              "err": {
+                "message": "CypressError: Timed out retrying after 8050ms: `cy.click()` failed because this element:\n\n`<button class=\"inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-[rgba(112,86,176,1)] hover:bg-[rgba(112,86,176,0.9)] px-4 py-2 w-full h-12 text-white font-medium transition-colors\" type=\"submit\">Login</button>`\n\nis being covered by another element:\n\n`<div class=\"flex items-center gap-2 text-gray-700\">1 Numbe...</div>`\n\nFix this problem, or use {force: true} to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with",
+                "estack": "CypressError: Timed out retrying after 8050ms: `cy.click()` failed because this element:\n\n`<button class=\"inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-[rgba(112,86,176,1)] hover:bg-[rgba(112,86,176,0.9)] px-4 py-2 w-full h-12 text-white font-medium transition-colors\" type=\"submit\">Login</button>`\n\nis being covered by another element:\n\n`<div class=\"flex items-center gap-2 text-gray-700\">1 Numbe...</div>`\n\nFix this problem, or use {force: true} to disable error checking.\n\nhttps://on.cypress.io/element-cannot-be-interacted-with\n    at ensureIsDescendent (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:112915:68)\n    at ensureDescendents (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:112966:5)\n    at ensureDescendentsAndScroll (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:112972:14)\n    at ensureElIsNotCovered (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:113103:5)\n    at runAllChecks (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:113302:52)\n    at retryActionability (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:113339:16)\n    at tryCatcher (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise.attempt.Promise.try (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:4338:29)\n    at whenStable (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:143744:68)\n    at <unknown> (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:143685:14)\n    at tryCatcher (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:1830:23)\n    at Promise._settlePromiseFromHandler (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:1542:31)\n    at Promise._settlePromise (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:1599:18)\n    at Promise._settlePromise0 (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:1644:10)\n    at Promise._settlePromises (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:1724:18)\n    at Promise._fulfill (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:1668:18)\n    at <unknown> (https://tichi-app-webapp-stage.web.app/__cypress/runner/cypress_runner.js:5473:46)\nFrom Your Spec Code:\n    at Context.eval (webpack://tichi-login-automation/./cypress/e2e/probe-scenarios.cy.js:32:35)",
+                "diff": null
+              },
+              "uuid": "62f8a9dc-9e85-4c85-b4b2-5d16d41b64b8",
+              "parentUUID": "4a744811-e8c7-42ab-ad8e-d61b767cef48",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "62f8a9dc-9e85-4c85-b4b2-5d16d41b64b8"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 68455,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

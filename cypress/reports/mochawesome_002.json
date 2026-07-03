@@ -1,0 +1,162 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 4,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-07-03T09:35:25.210Z",
+    "end": "2026-07-03T09:36:15.619Z",
+    "duration": 50409,
+    "testsRegistered": 4,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "02da0f64-fe8e-4e7c-87dd-6b4126dd3bb9",
+      "title": "",
+      "fullFile": "cypress\\e2e\\probe.cy.js",
+      "file": "cypress\\e2e\\probe.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "4ee25915-552d-493e-8391-64ce66986913",
+          "title": "probe",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "probe /",
+              "fullTitle": "probe probe /",
+              "timedOut": null,
+              "duration": 11183,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit(path, {\n  timeout: 60000,\n  failOnStatusCode: false\n});\ncy.wait(8000);\ncy.document().then(doc => {\n  const inputs = [...doc.querySelectorAll('input')].map(el => ({\n    type: el.type,\n    placeholder: el.placeholder,\n    name: el.name,\n    id: el.id,\n    'data-testid': el.getAttribute('data-testid')\n  }));\n  cy.log('URL: ' + doc.location.href);\n  cy.log('Title: ' + doc.title);\n  cy.log('Body text sample: ' + doc.body.innerText.slice(0, 500));\n  cy.log('Inputs: ' + JSON.stringify(inputs));\n});",
+              "err": {},
+              "uuid": "8dd65779-65d1-400f-8959-72fd12c7316c",
+              "parentUUID": "4ee25915-552d-493e-8391-64ce66986913",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "probe /login",
+              "fullTitle": "probe probe /login",
+              "timedOut": null,
+              "duration": 9038,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit(path, {\n  timeout: 60000,\n  failOnStatusCode: false\n});\ncy.wait(8000);\ncy.document().then(doc => {\n  const inputs = [...doc.querySelectorAll('input')].map(el => ({\n    type: el.type,\n    placeholder: el.placeholder,\n    name: el.name,\n    id: el.id,\n    'data-testid': el.getAttribute('data-testid')\n  }));\n  cy.log('URL: ' + doc.location.href);\n  cy.log('Title: ' + doc.title);\n  cy.log('Body text sample: ' + doc.body.innerText.slice(0, 500));\n  cy.log('Inputs: ' + JSON.stringify(inputs));\n});",
+              "err": {},
+              "uuid": "8acf5f0a-1163-445a-9af8-a1e8acbee9ad",
+              "parentUUID": "4ee25915-552d-493e-8391-64ce66986913",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "probe /signin",
+              "fullTitle": "probe probe /signin",
+              "timedOut": null,
+              "duration": 15888,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit(path, {\n  timeout: 60000,\n  failOnStatusCode: false\n});\ncy.wait(8000);\ncy.document().then(doc => {\n  const inputs = [...doc.querySelectorAll('input')].map(el => ({\n    type: el.type,\n    placeholder: el.placeholder,\n    name: el.name,\n    id: el.id,\n    'data-testid': el.getAttribute('data-testid')\n  }));\n  cy.log('URL: ' + doc.location.href);\n  cy.log('Title: ' + doc.title);\n  cy.log('Body text sample: ' + doc.body.innerText.slice(0, 500));\n  cy.log('Inputs: ' + JSON.stringify(inputs));\n});",
+              "err": {},
+              "uuid": "b62277c9-b3a8-4b53-8291-e4922f260709",
+              "parentUUID": "4ee25915-552d-493e-8391-64ce66986913",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "probe /auth/login",
+              "fullTitle": "probe probe /auth/login",
+              "timedOut": null,
+              "duration": 13662,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit(path, {\n  timeout: 60000,\n  failOnStatusCode: false\n});\ncy.wait(8000);\ncy.document().then(doc => {\n  const inputs = [...doc.querySelectorAll('input')].map(el => ({\n    type: el.type,\n    placeholder: el.placeholder,\n    name: el.name,\n    id: el.id,\n    'data-testid': el.getAttribute('data-testid')\n  }));\n  cy.log('URL: ' + doc.location.href);\n  cy.log('Title: ' + doc.title);\n  cy.log('Body text sample: ' + doc.body.innerText.slice(0, 500));\n  cy.log('Inputs: ' + JSON.stringify(inputs));\n});",
+              "err": {},
+              "uuid": "b64c729d-dfbb-48b0-a162-f02de1724425",
+              "parentUUID": "4ee25915-552d-493e-8391-64ce66986913",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "8dd65779-65d1-400f-8959-72fd12c7316c",
+            "8acf5f0a-1163-445a-9af8-a1e8acbee9ad",
+            "b62277c9-b3a8-4b53-8291-e4922f260709",
+            "b64c729d-dfbb-48b0-a162-f02de1724425"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 49771,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

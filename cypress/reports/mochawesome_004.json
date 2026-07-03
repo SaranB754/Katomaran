@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-07-03T09:38:59.209Z",
+    "end": "2026-07-03T09:39:18.282Z",
+    "duration": 19073,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "5b276d43-32a2-48eb-8a08-5859a82c6af8",
+      "title": "",
+      "fullFile": "cypress\\e2e\\probe-flow.cy.js",
+      "file": "cypress\\e2e\\probe-flow.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "134b5821-dd6d-40c3-b744-21506473b5c5",
+          "title": "probe login flow",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "captures login steps",
+              "fullTitle": "probe login flow captures login steps",
+              "timedOut": null,
+              "duration": 18856,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/login');\ncy.get('#email', {\n  timeout: 15000\n}).should('be.visible');\ncy.document().then(doc => {\n  cy.writeFile('cypress/fixtures/probe-step1.json', {\n    url: doc.location.href,\n    bodyText: doc.body.innerText,\n    inputs: [...doc.querySelectorAll('input')].map(el => ({\n      type: el.type,\n      placeholder: el.placeholder,\n      id: el.id\n    })),\n    buttons: [...doc.querySelectorAll('button')].map(b => b.innerText.trim())\n  });\n});\ncy.get('#email').type('saranbhaskar1212@gmail.com');\ncy.contains('button', 'Continue').click();\ncy.wait(3000);\ncy.document().then(doc => {\n  cy.writeFile('cypress/fixtures/probe-step2.json', {\n    url: doc.location.href,\n    bodyText: doc.body.innerText,\n    inputs: [...doc.querySelectorAll('input')].map(el => ({\n      type: el.type,\n      placeholder: el.placeholder,\n      id: el.id\n    })),\n    buttons: [...doc.querySelectorAll('button')].map(b => b.innerText.trim()),\n    links: [...doc.querySelectorAll('a')].map(a => a.innerText.trim()).slice(0, 15)\n  });\n});",
+              "err": {},
+              "uuid": "070f6e4a-d936-4774-bdf1-4d19d55b39bc",
+              "parentUUID": "134b5821-dd6d-40c3-b744-21506473b5c5",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "070f6e4a-d936-4774-bdf1-4d19d55b39bc"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 18856,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

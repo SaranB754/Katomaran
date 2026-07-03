@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-07-03T09:53:08.318Z",
+    "end": "2026-07-03T09:53:20.493Z",
+    "duration": 12175,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "79885cff-458b-4817-8308-b6438eff1b94",
+      "title": "",
+      "fullFile": "cypress\\e2e\\probe-login-result.cy.js",
+      "file": "cypress\\e2e\\probe-login-result.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "8ff49509-9dc2-416a-bd75-487944b9a266",
+          "title": "probe login result",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "after login click",
+              "fullTitle": "probe login result after login click",
+              "timedOut": null,
+              "duration": 12038,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/login');\ncy.get('#email').type('saranbhaskar1212@gmail.com');\ncy.contains('button', 'Continue').click({\n  force: true\n});\ncy.get('#password', {\n  timeout: 15000\n}).type('Stark@1212');\ncy.contains('button', 'Login').click({\n  force: true\n});\ncy.wait(5000);\ncy.document().then(doc => {\n  cy.writeFile('cypress/fixtures/probe-login-result.json', {\n    url: doc.location.href,\n    bodyText: doc.body.innerText.slice(0, 500)\n  });\n});",
+              "err": {},
+              "uuid": "844198ac-f39c-4e3d-afe4-5502bddff678",
+              "parentUUID": "8ff49509-9dc2-416a-bd75-487944b9a266",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "844198ac-f39c-4e3d-afe4-5502bddff678"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 12038,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

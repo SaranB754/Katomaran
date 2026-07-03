@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-07-03T09:47:38.621Z",
+    "end": "2026-07-03T09:47:59.475Z",
+    "duration": 20854,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "3ddb1dfa-6929-48ae-bae4-18f186bc64fc",
+      "title": "",
+      "fullFile": "cypress\\e2e\\probe-extras.cy.js",
+      "file": "cypress\\e2e\\probe-extras.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "722afac7-caeb-4194-80ad-e38da7c55813",
+          "title": "probe extras",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "password toggle, reset link, valid login",
+              "fullTitle": "probe extras password toggle, reset link, valid login",
+              "timedOut": null,
+              "duration": 20539,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const out = {};\ncy.visit('/login');\ncy.get('#email').type('saranbhaskar1212@gmail.com');\ncy.contains('button', 'Continue').click({\n  force: true\n});\ncy.get('#password').should('be.visible');\ncy.get('#password').parent().find('svg, button, [class*=\"eye\" i]').then($els => {\n  out.toggleCandidates = $els.length;\n});\ncy.get('#password').type('Stark@1212');\ncy.get('#password').parent().find('svg, button, [class*=\"eye\" i]').first().click({\n  force: true\n});\ncy.get('#password').then($el => {\n  out.passwordTypeAfterToggle = $el.attr('type');\n});\ncy.visit('/forgot-password?email=saranbhaskar1212%40gmail.com');\ncy.get('#email').should('be.visible');\ncy.contains('button', 'Send Verification').click({\n  force: true\n});\ncy.wait(3000);\ncy.document().then(doc => {\n  out.resetSent = doc.body.innerText;\n});\ncy.visit('/login');\ncy.get('#email').type('saranbhaskar1212@gmail.com');\ncy.contains('button', 'Continue').click({\n  force: true\n});\ncy.get('#password').type('Stark@1212');\ncy.contains('button', 'Login').click({\n  force: true\n});\ncy.url({\n  timeout: 15000\n}).then(url => {\n  out.loginRedirectUrl = url;\n});\ncy.document().then(doc => {\n  out.afterLoginText = doc.body.innerText.slice(0, 300);\n});\ncy.then(() => cy.writeFile('cypress/fixtures/probe-extras.json', out));",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 8000ms: Expected to find element: `#password`, but never found it.",
+                "estack": "AssertionError: Timed out retrying after 8000ms: Expected to find element: `#password`, but never found it.\n    at Context.eval (webpack://tichi-login-automation/./cypress/e2e/probe-extras.cy.js:10:24)",
+                "diff": null
+              },
+              "uuid": "eaee707b-694b-4f84-9488-468f1e5911b1",
+              "parentUUID": "722afac7-caeb-4194-80ad-e38da7c55813",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "eaee707b-694b-4f84-9488-468f1e5911b1"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 20539,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

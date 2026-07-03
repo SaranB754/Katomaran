@@ -1,0 +1,16 @@
+{
+  "validUser": {
+    "email": "saranbhaskar1212@gmail.com",
+    "password": "Stark@1212"
+  },
+  "invalidEmailFormats": [
+    "invalidemail@com",
+    "user#mail.com",
+    "user@.com",
+    "@nomailbox.com",
+    "plainaddress"
+  ],
+  "wrongPassword": "WrongPass@123",
+  "sqlInjectionPayload": "' OR '1'='1",
+  "xssPayload": "<script>window.__xss=true;</script>"
+}
