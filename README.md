@@ -23,6 +23,7 @@ Manual and automated testing suite for the Tichi web application's Login, Signup
 - Pass/Fail statistics
 - Release readiness assessment
 - Key findings and recommendations
+- Automation video link provided
 
 ## 🧪 Test Coverage
 
